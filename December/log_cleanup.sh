@@ -13,3 +13,7 @@ if [ ! -d $source_dir ]; then
      echo "source dir is not exist"
      exit 1
 fi
+if [ ! -d $dest_dir ]; then
+     echo "dest_dir is not exist"
+     exit 1
+fi
