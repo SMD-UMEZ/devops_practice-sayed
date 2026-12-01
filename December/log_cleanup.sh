@@ -9,7 +9,3 @@ if [ -z $source_dir ] || [ -z $dest_dir ];then
      echo " USAGE: $0 <source_dir> <dest_dir>{optional[days]}"
      exit 1
 fi
-
-if [ ! -d $source_dir ]; then
-
-fi
