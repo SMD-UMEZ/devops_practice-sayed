@@ -13,6 +13,7 @@ G='\e[32m'
 Y='\e[33m'
 N='\e[0m'
 
+echo "script_started at $TIMESTAMP "
 if [ $USER_ID -ne 0 ]; then
     echo -e " $TIMESTAMP $R [ERROR] please login as root user and run this script with root access $N " | tee -a $LOG_FILE
     exit 1
@@ -40,4 +41,8 @@ if [ $? -eq 0 ]; then
  dnf install mongodb-org -y &>> $LOG_FILE
  Valid $? "Installing mongodb"
 fi
+}
+
+print_total_time(){
+    echo -e "$TIMESTAMP Script executed in $G $seconds $N "
 }

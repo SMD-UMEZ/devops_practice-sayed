@@ -13,4 +13,4 @@ MongoDB
  systemctl restart mongod
  Valid $? "Restarting the mongodb"
 
- 
+ print_total_time
