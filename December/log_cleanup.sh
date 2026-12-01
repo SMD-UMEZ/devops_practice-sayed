@@ -17,3 +17,8 @@ if [ ! -d $dest_dir ]; then
      echo "dest_dir is not exist"
      exit 1
 fi
+
+echo "scanning the log files olderthan 14 days"
+FILES=$(find $source_dir -name "*.log" -type f -mtime +$days)
+
+echo "$FILES"
