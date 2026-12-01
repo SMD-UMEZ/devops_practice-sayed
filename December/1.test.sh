@@ -6,4 +6,6 @@ district=KNL
 echo "I'm from $district,$state....."
 echo "PID is $$"
 
-sh 2.test.sh
+# sh 1.test.sh
+
+source ./2.test.sh
