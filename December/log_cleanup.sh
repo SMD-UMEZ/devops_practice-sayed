@@ -21,4 +21,7 @@ fi
 echo "scanning the log files olderthan 14 days"
 FILES=$(find $source_dir -name "*.log" -type f -mtime +$days)
 
-echo "$FILES"
+while IFS= read -r file
+do
+echo "$file"
+done <<< $FILES
