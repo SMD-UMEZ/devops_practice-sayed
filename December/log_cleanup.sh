@@ -3,6 +3,7 @@
 source_dir=$1
 dest_dir=$2
 days=${3:-14 }
+TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
 
 if [ -z $source_dir ] || [ -z $dest_dir ];then
      echo " ERROR: parameters missing "
@@ -22,10 +23,24 @@ echo "scanning the log files olderthan 14 days"
 FILES=$(find $source_dir -name "*.log" -type f -mtime +$days)
 
 if [ -z $FILES ]; then
-   echo "there is no log files exists older than 14 days"
+   echo " there is no log files exists older than 14 days "
+   exit 0
 fi
 
+# while IFS= read -r file
+# do
+# echo "$file"
+# done <<< $FILES
+
+archive= $dest_dir/logs_archival- $TIMESTAMP.tar.gz
+
+sudo tar -czvf $archive $FILES
+
+if [ $? -eq 0 ]; then
+      echo "archival is success now removing the 14 days older files"
 while IFS= read -r file
 do
-echo "$file"
+  rm -rf $file
+  echo "Deleting 14 days older log files success"
 done <<< $FILES
+fi
