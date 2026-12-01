@@ -32,7 +32,7 @@ fi
 # echo "$file"
 # done <<< $FILES
 
-archive= $dest_dir/logs_archival- $TIMESTAMP.tar.gz
+archive= "$dest_dir/logs_archival- $TIMESTAMP.tar.gz"
 
 sudo tar -czvf $archive $FILES
 
