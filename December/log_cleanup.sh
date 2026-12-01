@@ -40,7 +40,7 @@ if [ $? -eq 0 ]; then
       echo "archival is success now removing the 14 days older files"
 while IFS= read -r file
 do
-  rm -rf $file
+  rm -r $file
   echo "Deleting 14 days older log files success"
 done <<< $FILES
 fi
