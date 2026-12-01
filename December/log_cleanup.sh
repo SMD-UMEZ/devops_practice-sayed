@@ -21,6 +21,10 @@ fi
 echo "scanning the log files olderthan 14 days"
 FILES=$(find $source_dir -name "*.log" -type f -mtime +$days)
 
+if [ -z $FILES ]; then
+   echo "there is no log files exists older than 14 days"
+fi
+
 while IFS= read -r file
 do
 echo "$file"
