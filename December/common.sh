@@ -44,5 +44,5 @@ fi
 }
 
 print_total_time(){
-    echo -e "$TIMESTAMP Script executed in $G $seconds $N "
+    echo -e "$TIMESTAMP Script executed in $G $SECONDS $N "
 }
