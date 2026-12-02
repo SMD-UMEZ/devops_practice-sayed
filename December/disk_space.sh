@@ -7,7 +7,7 @@ do
     disk=$(echo "$line" | awk '{print $6}' | cut -d  "%" -f1 )
     parameters=$(echo "$line" | awk '{print $7}' )
     if [ $disk -ge 10 ]; then
-         Message="High CPU utilization in $parameters : $disk" 
+         Message+="High CPU utilization in $parameters : $disk" 
     fi
 done <<< $USAGE
 
