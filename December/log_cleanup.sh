@@ -38,9 +38,12 @@ sudo tar -czvf $archive $FILES
 
 if [ $? -eq 0 ]; then
       echo "archival is success now removing the 14 days older files"
-while IFS= read -r file
-do
-  sudo rm -rf $file
-  echo "Deleting 14 days older log files success"
-done <<< $FILES
+          while IFS= read -r file
+          do
+               sudo rm -rf $file
+               echo "Deleting 14 days older log files success"
+          done <<< $FILES
+ else
+  echo "archival is failed exiting...."
+  exit 1          
 fi
