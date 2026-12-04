@@ -1,7 +1,7 @@
 - name: "printing the value of variables"
   hosts: localhost
   connection: local
-  Var:
+  vars:
     COURSE: "Devops"
     TRAINER: "Siva Kumar"
     DURATION: "150HRS"
