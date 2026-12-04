@@ -1,0 +1,5 @@
+- name: "Pinging the server"
+  hosts: node
+  tasks:
+  - name: "ping the server"
+    ping:
