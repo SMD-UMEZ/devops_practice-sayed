@@ -1,0 +1,5 @@
+- name: "printing module (debug)"
+  hosts: node
+  tasks:
+  - name: "printing default"
+    debug:
