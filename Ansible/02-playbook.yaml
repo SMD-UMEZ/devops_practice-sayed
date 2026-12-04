@@ -3,3 +3,6 @@
   tasks:
   - name: "printing default"
     debug:
+  - name: "printing assalamulaikum"
+    debug:
+      msg: "Assalamualaikum janaab!"
