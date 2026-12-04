@@ -8,8 +8,8 @@
   tasks:
   - name: "printing tasks variables"
     vars:
-      COURSE: "Devops"
-      TRAINER: "Siva Kumar"
-      DURATION: "150HRS"
+      COURSE: "Devsecops"
+      TRAINER: "Siva Kumar M"
+      DURATION: "150HRS..."
     debug:
-      msg: "Hi I'm learning {{COURSE}}, My trianer is {{TRAINER}} and the couse duration is {{DURATION}}"
+      msg: "Hi I'm learning {{COURSE}}, My trainer is {{TRAINER}} and the couse duration is {{DURATION}}"
