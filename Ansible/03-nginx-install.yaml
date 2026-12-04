@@ -1,0 +1,14 @@
+- name: "Installing Nginx"
+  hosts: node
+  tasks:
+  - name: Nginx Installing
+    package:
+     name: nginx
+     state: present
+
+  - name: Nginx services
+    service:
+     name: nginx
+     state: started
+     enabled: yes   
+
