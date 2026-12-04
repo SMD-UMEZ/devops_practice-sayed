@@ -1,5 +1,6 @@
 - name: "Installing Nginx"
   hosts: node
+  become: true
   tasks:
   - name: Nginx Installing
     package:
