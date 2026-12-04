@@ -1,0 +1,27 @@
+- name: "Naveed"
+  Dod: "2000-01-01"
+  mobile: "9876543212"
+  address:
+  - type: "permanent"
+    door.No: "13-134/A"
+    street: "Old_city"
+    district: "Kurnool"
+
+  - type: "Current"
+    door.No: "13-134/A"
+    street: "Old_city"
+    district: "HYD"  
+
+- name: "Haroon & rizwan"
+  Dod: "2000-01-01"
+  mobile: "3546577823"
+  address:
+  - type: "permanent"
+    door.No: "13-676/A"
+    street: "Old_city"
+    district: "Kurnool"
+
+  - type: "Current"
+    door.No: "13-343/A"
+    street: "Old_city"
+    district: "HYD"

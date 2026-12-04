@@ -1,7 +1,0 @@
-- name: testing on invetory variables
-  hosts: frontend
-  #connection: local
-  tasks:
-  - name: printing information
-    debug:
-     msg: "Hi, I'm Learning {{COURSE}}, My trainer is {{TRAINER}}, Duration is {{DURATION}}"

@@ -1,9 +1,0 @@
-- name: testing on varsfdfd_file
-  hosts: local1
-  connection: local
-  vars_files:
-   - V.yaml
-  tasks:
-  - name: "printing information"
-    debug:
-     msg: "Hi, I'm Learning {{COURSE}},Our trainer is {{TRAINER}}. Duration is {{DURATION}}"
