@@ -1,4 +1,4 @@
-- name: printing the value of variables
+- name: "printing the value of variables"
   hosts: localhost
   connection: local
   var:
