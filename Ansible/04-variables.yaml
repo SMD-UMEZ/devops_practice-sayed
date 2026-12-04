@@ -1,0 +1,10 @@
+- name: printing the value of variables
+  hosts: localhost
+  connection: local
+  var:
+    COURSE: "Devops"
+    TRAINER: "Siva Kumar"
+    DURATION: "150HRS"
+  tasks:
+  - debug:
+      msg: "Hi I'm learning {{COURSE}}, My trianer is {{TRAINER}} and the couse duration is {{DURATION}}"
