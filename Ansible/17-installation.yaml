@@ -1,5 +1,6 @@
 - name: Installing softwares
   hosts: node
+  become: true
   tasks:
   - name: installing softwares via loop
     package:
