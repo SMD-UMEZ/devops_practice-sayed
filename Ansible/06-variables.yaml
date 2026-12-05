@@ -1,0 +1,15 @@
+- name: "Demo on prompt"
+  hosts: node
+  vars_prompt:
+    - name: username
+      prompt: "Enter your username"
+      private: false
+
+    - name: Password
+      prompt: "Enter your password"
+      private: true
+
+  tasks:
+   - name: "printing prompt values"
+     debug:
+        msg: Username is {{username}} and the password is {{Password}}     
