@@ -1,0 +1,12 @@
+- name: print the OS family
+  hosts: node
+  tasks:
+  - name: printing OS type
+    debug:
+      msg: "OS family is Redhat, package is dnf"
+    when: ansible_facts.os_family == "RedHat" 
+
+  - name: printing OS type
+    debug:
+      msg: "OS family is dabian, package is app-get"
+    when: ansible_facts.os_family == "Dabian"   
