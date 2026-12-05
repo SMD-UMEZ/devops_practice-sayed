@@ -1,18 +1,18 @@
 - name: "printing preference value"
   hosts: node
-  vars_prompt:
-     - name: COURSE
-       prompt: "Enter your COURSE"
-       private: false
+  # vars_prompt:
+  #    - name: COURSE
+  #      prompt: "Enter your COURSE"
+  #      private: false
 
-     - name: TRAINER
-       prompt: "Enter your TRAINER"
-       private: false
-     - name: COURSE
-       prompt: "Enter your COURSE"
-       private: false  
-  vars_files:
-  - course.yaml   
+  #    - name: TRAINER
+  #      prompt: "Enter your TRAINER"
+  #      private: false
+  #    - name: COURSE
+  #      prompt: "Enter your COURSE"
+  #      private: false  
+  # vars_files:
+  # - course.yaml   
   vars:
     COURSE: "DEV"
     TRAINER: siva
@@ -32,4 +32,4 @@
       # l1 - ad-hoc
       # l2 - tasks
       # l3 - vars_files
-      # l4 -
+      # l4 - vars_propmt
