@@ -1,0 +1,14 @@
+- name: even or odd
+  hosts: node
+  vars:
+    given_no: 5
+  tasks:
+  - name: This is odd
+    debug:
+      msg: given no {{given_no}} is odd.
+    when: given_no % 2 != 0 
+
+  - name: This is even
+    debug:
+      msg: given no {{given_no}} is even.
+    when: given_no % 2 == 0  
