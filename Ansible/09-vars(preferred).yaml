@@ -31,5 +31,5 @@
 
       # l1 - ad-hoc
       # l2 - tasks
-      # l3 - group_vars(folder)
+      # l3 - vars_files
       # l4 -
