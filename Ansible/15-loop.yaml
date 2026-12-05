@@ -1,0 +1,10 @@
+- name: printing loop
+  hosts: node
+  tasks:
+  - name: printing names in loop
+    debug:
+      msg: "Hi {{item}}"
+    loop:
+    - SAYED
+    - MOHAMMED
+    - UMEZ  
