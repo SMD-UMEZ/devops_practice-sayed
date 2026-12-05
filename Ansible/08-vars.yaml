@@ -1,0 +1,6 @@
+- name: "Demo on ad-hoc"
+  hosts: node
+  tasks:
+  - name: printing name
+    debug:
+      msg: MY name is {{name}}
