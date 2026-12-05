@@ -11,6 +11,9 @@
      - name: TRAINER
        prompt: "Enter your TRAINER"
        private: false
+     - name: COURSE
+       prompt: "Enter your COURSE"
+       private: false  
       
   vars:
     COURSE: "DEV"
