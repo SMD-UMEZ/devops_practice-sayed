@@ -3,4 +3,4 @@
   tasks:
   - name: printing
     debug:
-      msg: "Hi I'm learning {{COURSE}}, My trainer is {{TRAINER}} and the couse duration is {{DURATION}}"
+      msg: "Hi I'm learning {{COURSE}}, My trainer is {{TRAINER}} and the couse duration is {{DURATION}} the common_key value is {{common_key}}"
