@@ -1,0 +1,9 @@
+- name: "Demo on conditions"
+  hosts: node
+  vars:
+    total_sessions: 6
+  tasks:
+  - name: "Is live sessions more than 5 "
+    debug:
+      msg: "yes, total live sessions are more than 5"
+    when:  total_sessions > 5 
