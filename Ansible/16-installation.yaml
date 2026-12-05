@@ -1,7 +1,7 @@
 - name: package Installing
   hosts: node
   tasks:
-  - name: Installing packages via loop
+  - name: "Installing packages via loop"
     package:
     - name: "{{item}}"
       state: present
