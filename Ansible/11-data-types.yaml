@@ -11,7 +11,7 @@
     more_details: #map
       TRAINER: "SIVA"
   tasks:
-  - name: printing data types and its values
+  - name: "printing data types and its values"
     msg: |
      name: {{COURSE}}
      Duration_in_hrs: {{Duration_in_hrs}}
