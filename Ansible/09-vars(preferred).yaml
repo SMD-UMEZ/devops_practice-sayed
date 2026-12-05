@@ -1,8 +1,5 @@
 - name: "printing preference value"
   hosts: node
-  vars_files:
-  - course.yaml
-
   vars_prompt:
      - name: COURSE
        prompt: "Enter your COURSE"
@@ -14,7 +11,8 @@
      - name: COURSE
        prompt: "Enter your COURSE"
        private: false  
-      
+  vars_files:
+  - course.yaml   
   vars:
     COURSE: "DEV"
     TRAINER: siva
