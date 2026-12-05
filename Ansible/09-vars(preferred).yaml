@@ -1,0 +1,25 @@
+- name: "printing preference value"
+  hosts: node
+  vars_files:
+  - course.yaml
+  vars_prompt:
+    - name: COURSE
+      prompt: "Enter your COURSE"
+      private: false
+
+    - name: TRAINER
+      prompt: "Enter your TRAINER"
+      private: false
+      
+  vars:
+    COURSE: "DEV"
+    TRAINER: siva
+    DURATION: 10hrs
+  tasks:
+  - name: printing values
+    vars:
+      COURSE: "DEVops"
+      TRAINER: sivak
+      DURATION: 10hrs.
+    debug:
+      msg: "Hi I'm learning {{COURSE}}, My trainer is {{TRAINER}} and the couse duration is {{DURATION}} the common_key value is {{common_key}}"    
