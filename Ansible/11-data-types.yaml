@@ -11,11 +11,12 @@
     more_details: #map
       TRAINER: "SIVA"
   tasks:
-  - name: "printing data types and its values"
-    msg: |
-     name: {{COURSE}}
-     Duration_in_hrs: {{Duration_in_hrs}}
-     is_it_live: {{is_it_live}}
-     topics: {{topics}}
-     more_details: {{more_details}}
+  - name: "printing data-types and its values"
+    debug:
+      msg: |
+        name: {{COURSE}}
+        Duration_in_hrs: {{Duration_in_hrs}}
+        is_it_live: {{is_it_live}}
+        topics: {{topics}}
+        more_details: {{more_details}}
 
