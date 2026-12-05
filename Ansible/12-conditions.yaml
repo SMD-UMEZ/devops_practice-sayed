@@ -1,7 +1,7 @@
 - name: "Demo on conditions"
   hosts: node
   vars:
-    total_sessions: 6
+    total_sessions: 2
   tasks:
   - name: "Is live sessions more than 5 "
     debug:
