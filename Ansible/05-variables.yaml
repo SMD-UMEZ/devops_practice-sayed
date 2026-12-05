@@ -1,0 +1,9 @@
+- name: "printing var_files"
+  hosts: node
+  vars_files:
+  - course.yaml
+  tasks:
+  - name: "var_files"
+    debug:
+      msg: "Hi I'm learning {{COURSE}}, My trainer is {{TRAINER}} and the couse duration is {{DURATION}}"   
+  
