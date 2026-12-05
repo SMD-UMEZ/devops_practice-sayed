@@ -21,9 +21,16 @@
     DURATION: 10hrs
   tasks:
   - name: printing values
-    vars:
-      COURSE: "DEVops"
-      TRAINER: sivak
-      DURATION: 10hrs.
+    # vars:
+    #   COURSE: "DEVops"
+    #   TRAINER: sivak
+    #   DURATION: 10hrs.
     debug:
       msg: "Hi I'm learning {{COURSE}}, My trainer is {{TRAINER}} and the couse duration is {{DURATION}} the common_key value is {{common_key}}"    
+
+
+      #preference level
+
+      # l1 - ad-hoc
+      # l2 - tasks
+      # l3 -
