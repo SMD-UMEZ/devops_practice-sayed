@@ -1,0 +1,11 @@
+- name: Installing softwares
+  hosts: node
+  tasks:
+  - name: installing softwares via loop
+    package:
+      name: "{{item.name}}"
+      state: "{{item.state}}"
+    loop:
+    - { name: "nginx", state: "present" } 
+    - { name: "mysql", state: "absent" } 
+    - { name: "zip", state: "present" }  
