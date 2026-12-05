@@ -1,0 +1,21 @@
+- name: printing Data type
+  hosts: node
+  vars:
+    COURSE: "DevOps with AIops" # string
+    Duration_in_hrs: 150   #int/number
+    is_it_live: true  # bool
+    topics: #list
+    - linux
+    - AIops
+    - ansible
+    more_details: #map
+      TRAINER: "SIVA"
+  tasks:
+  - name: printing data types and its values
+    msg: |
+     name: {{COURSE}}
+     Duration_in_hrs: {{Duration_in_hrs}}
+     is_it_live: {{is_it_live}}
+     topics: {{topics}}
+     more_details: {{more_details}}
+
