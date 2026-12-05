@@ -13,10 +13,10 @@
   #      private: false  
   # vars_files:
   # - course.yaml   
-  vars:
-    COURSE: "DEV"
-    TRAINER: siva
-    DURATION: 10hrs
+  # vars:
+  #   COURSE: "DEV"
+  #   TRAINER: siva
+  #   DURATION: 10hrs
   tasks:
   - name: printing values
     # vars:
@@ -33,3 +33,4 @@
       # l2 - tasks
       # l3 - vars_files
       # l4 - vars_propmt
+      # l5 - vars(playground)
