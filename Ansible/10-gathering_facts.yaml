@@ -1,0 +1,6 @@
+- name: "print gathering facts"
+  hosts: node
+  tasks:
+  - name: "printing facts"
+    debug:
+      msg: print {{ansible_facts}}
