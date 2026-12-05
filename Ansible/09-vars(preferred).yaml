@@ -2,14 +2,15 @@
   hosts: node
   vars_files:
   - course.yaml
-  vars_prompt:
-    - name: COURSE
-      prompt: "Enter your COURSE"
-      private: false
 
-    - name: TRAINER
-      prompt: "Enter your TRAINER"
-      private: false
+  vars_prompt:
+     - name: COURSE
+       prompt: "Enter your COURSE"
+       private: false
+
+     - name: TRAINER
+       prompt: "Enter your TRAINER"
+       private: false
       
   vars:
     COURSE: "DEV"
