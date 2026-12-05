@@ -1,7 +1,7 @@
 - name: even or odd
   hosts: node
   vars:
-    given_no: 5
+    given_no: 4
   tasks:
   - name: This is odd
     debug:
