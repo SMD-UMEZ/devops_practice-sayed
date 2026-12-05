@@ -1,5 +1,6 @@
 - name: package Installing
   hosts: node
+  become: true
   tasks:
   - name: "Installing packages via loop"
     package:
