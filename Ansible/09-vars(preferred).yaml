@@ -24,6 +24,7 @@
     #   TRAINER: sivak
     #   DURATION: 10hrs.
     debug:
+      msg: name is {{name}}
       msg: "Hi I'm learning {{COURSE}}, My trainer is {{TRAINER}} and the couse duration is {{DURATION}} the common_key value is {{common_key}} name is {{name}}"    
 
 
