@@ -1,0 +1,11 @@
+- name: printing shell cmds & linux
+  hosts: localhost
+  connection: local
+  tasks:
+  - name: shell cmd in var
+    shell: cat /etc/passwd | grep -i root
+    register: user_output
+
+  - name:
+    debug:
+      msg: {{user_output}}  
