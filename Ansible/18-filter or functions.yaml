@@ -3,10 +3,10 @@
   connection: local
   vars:
     topics: linux, shell, ansible, git-hub, docker
-  my_map:
-    name: SAYED
-    age: 24
-    location: HYD
+    my_map:
+      name: SAYED
+      age: 24
+      location: HYD
   tasks:
   - name: printing string to list
     debug:
