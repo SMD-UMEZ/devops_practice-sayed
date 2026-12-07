@@ -1,0 +1,9 @@
+- name: Demo on filters
+  hosts: localhost
+  connection: local
+  vars:
+    topics: linux, shell, ansible, git-hub, docker
+  tasks:
+  - name: printing string to list
+    debug:
+      msg: "this are the topics which we are going to discuss {{topics | split (',')}}"  
