@@ -10,7 +10,7 @@
   tasks:
   - name: printing string to list
     debug:
-      msg: "this are the topics which we are going to discuss {{topics | split (',')}}"
+      msg: "this are the topics which we are going to discuss {{ topics | split (',') }}"
 
   - name: printing default
     debug:
@@ -18,4 +18,4 @@
 
   - name: converting map into list
     debug:
-      msg: "Intro {{my_map | dict2items}}"         
+      msg: "Intro {{ my_map | dict2items }}"         
