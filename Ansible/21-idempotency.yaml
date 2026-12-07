@@ -1,0 +1,8 @@
+- name: demo on idempotency
+  become: yes
+  hosts: localhost
+  connection: local
+  tasks:
+  - name: create expense user
+    user: ## useradd cmd
+      name: expense
