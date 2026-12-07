@@ -1,0 +1,17 @@
+- name: checking system user_output
+  hosts: localhost
+  connection: local
+  become: yes
+  tasks:
+  - name: verifying root user_output
+    command: id roboshop
+    register: user_output
+    ignore_errors: true
+
+  - name: printing the user_output
+    debug:
+      msg: "{{user_output}}"
+
+  - name: creating user
+    command: useradd roboshop
+    when: user_output.rc != 0      
