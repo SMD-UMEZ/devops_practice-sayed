@@ -3,6 +3,10 @@
   connection: local
   vars:
     topics: linux, shell, ansible, git-hub, docker
+  my_map:
+    name: SAYED
+    age: 24
+    location: HYD
   tasks:
   - name: printing string to list
     debug:
@@ -10,4 +14,8 @@
 
   - name: printing default
     debug:
-      msg: "Hi {{ GREETING | default('Good Morning') }}"      
+      msg: "Hi {{ GREETING | default('Good Morning') }}" 
+
+  - name: converting map into list
+    debug:
+      msg: "Intro {{my_map | dict3items}}"         
