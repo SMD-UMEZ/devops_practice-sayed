@@ -18,4 +18,4 @@
 
   - name: converting map into list
     debug:
-      msg: "Intro {{my_map | dict3items}}"         
+      msg: "Intro {{my_map | dict4items}}"         
