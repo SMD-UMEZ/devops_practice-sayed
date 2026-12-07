@@ -6,4 +6,8 @@
   tasks:
   - name: printing string to list
     debug:
-      msg: "this are the topics which we are going to discuss {{topics | split (',')}}"  
+      msg: "this are the topics which we are going to discuss {{topics | split (',')}}"
+
+  - name: printing default
+    debug:
+      msg: "Hi {{ GREETING | default('Good Morning') }}"      
