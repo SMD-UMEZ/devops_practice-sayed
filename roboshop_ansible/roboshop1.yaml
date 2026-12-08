@@ -27,41 +27,41 @@
       register: ec2d_output
       when: action == "delete"
 
-    - name: Creating R53 Records
+    - name: Creating R53_Records
       amazon.aws.route53:
         state: present
         zone: "{{ domain_name }}"
-        record: "{{ item }}.{{ domain_name }}"
+        record: "{{ item.item }}.{{ domain_name }}"
         type: A
         ttl: 1
-        value: "{{ ec2c_output.results.instances[0].private_ip_address }}"
+        value: "{{ item.instances[0].private_ip_address }}"
         overwrite: true
-      loop: "{{ instances }}"
+      loop: "{{ ec2c_output.results }}"
       when: action == "create" 
 
-    - name: Creating R53 Records for front_end
+    - name: "Creating R53_Records for front_end"
       amazon.aws.route53:
         state: present
         zone: "{{ domain_name }}"
         record: "{{ domain_name }}"
         type: A
         ttl: 1
-        value: "{{ ec2c_output.results.instances[0].public_ip_address }}"
+        value: "{{ item.instances[0].public_ip_address }}"
         overwrite: true
-      loop: "{{ instances }}"
+      loop: "{{ ec2c_output.results }}"
       when:
       - action == "create"
-      - ec2c_output.item == "frontend"
+      - item.item == "frontend"
 
     - name: Deleting R53 Records
       amazon.aws.route53:
         state: absent
         zone: "{{ domain_name }}"
-        record: "{{ item }}.{{ domain_name }}"
+        record: "{{ item.item }}.{{ domain_name }}"
         type: A
-        value: "{{ ec2c_output.results[ansible_loop.index0].instances[0].private_ip_address }}"
+        value: "{{ item.instances[0].private_ip_address }}"
         ttl: 1
-      loop: "{{ instances }}"
+      loop: "{{ ec2d_output.results }}"
       when: action == "delete" 
 
     - name: Deleting R53 Records
@@ -70,9 +70,9 @@
         zone: "{{ domain_name }}"
         record: "{{ domain_name }}"
         type: A
-        value: "{{ ec2c_output.results[ansible_loop.index0].instances[0].public_ip_address }}"
+        value: "{{ item.instances[0].public_ip_address }}"
         ttl: 1
-      loop: "{{ instances }}"
+      loop: "{{ ec2d_output.results }}"
       when:
       - action == "delete"
-      - ec2c_output.item == "frontend"
+      - item.item == "frontend"
