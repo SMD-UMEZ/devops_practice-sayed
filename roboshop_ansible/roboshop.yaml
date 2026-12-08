@@ -4,6 +4,7 @@
   vars:
     Instances: [ "mongoDB","redis","mysql","rabbitMQ" ]
     image_id: ami-0055977a6e828a4f4
+    domain_name: mylab.sbs
   tasks:
   - name: Instance creation
     amazon.aws.ec2_instance:
@@ -19,7 +20,27 @@
   # - name: "printing ec2_output"  
   #   debug:
   #    msg: "{{ec2_output}}"
-  - name: printing Ip_address
-    debug:
-      msg: "Instances_Name: {{item.item}} private_ip: {{item.instances[0].private_ip_address}}"
-    loop: "{{ec2_output.results}}"  
+  # - name: R53 update
+  #   debug:
+  #     msg: "Instances_Name: {{item.item}} private_ip: {{item.instances[0].private_ip_address}}"
+  #   loop: "{{ec2_output.results}}"  
+  - name: Create R53 record
+    amazon.aws.route53:
+      state: present
+      zone: "{{domain_name}}"
+      record: "{{item.item}}.{{domain_name}}"
+      type: A
+      ttl: 1
+      value: "{{item.instances[0].private_ip_address}}"
+    loop: "{{ec2_output.results}}" 
+
+  - name: Create R53 record
+    amazon.aws.route53:
+      state: present
+      zone: "{{domain_name}}"
+      record: "{{domain_name}}"
+      type: A
+      ttl: 1
+      value: "{{item.instances[0].public_ip_address}}"
+    loop: "{{ec2_output.results}}" 
+    when: item.item == "frontend"  
