@@ -14,8 +14,8 @@
       - "roboshop-{{item}}"
       - roboshop-common
     loop: "{{Instances}}" 
-    register: "ec2-output"  
+    register: "ec2_output"  
 
   - name: "printing ec2_output"  
     debug:
-     msg: "{{ec2-output}}"
+     msg: "{{ec2_output}}"
