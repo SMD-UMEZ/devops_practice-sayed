@@ -34,7 +34,7 @@
         record: "{{ item }}.{{ domain_name }}"
         type: A
         ttl: 1
-        value: "{{ ec2c_output.results[ansible_loop.index0].instances[0].private_ip_address }}"
+        value: "{{ ec2c_output.results.instances[0].private_ip_address }}"
         overwrite: true
       loop: "{{ instances }}"
       when: action == "create" 
@@ -46,7 +46,7 @@
         record: "{{ domain_name }}"
         type: A
         ttl: 1
-        value: "{{ ec2c_output.results[ansible_loop.index0].instances[0].public_ip_address }}"
+        value: "{{ ec2c_output.results.instances[0].public_ip_address }}"
         overwrite: true
       loop: "{{ instances }}"
       when:
