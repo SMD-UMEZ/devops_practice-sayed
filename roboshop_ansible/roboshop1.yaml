@@ -1,0 +1,78 @@
+- name: ec2_instance_management
+  hosts: local
+  connection: local
+  vars:
+    instances: ["mongoDB","redis","rabbitMQ","mysql"]
+    image_id: ami-0055977a6e828a4f4
+    domain_name: mylab.sbs
+  tasks:
+    - name: Creating EC2_Instances
+      amazon.aws.ec2_instance:
+        name: roboshop-{{item}}
+        instance_type: "t3.micro"
+        image_id: "{{image_id}}" # Replace with a valid AMI ID
+        security_groups:
+        - common
+        - roboshop-{{item}}
+        state: present  
+      loop: "{{instances}}"  
+      register: ec2c_output
+      when: action == "create" 
+
+    - name: Deleting EC2 Instances
+      amazon.aws.ec2_instance:
+        name: "roboshop-{{ item }}"
+        state: absent
+      loop: "{{ instances }}"
+      register: ec2d_output
+      when: action == "delete"
+
+    - name: Creating R53 Records
+      amazon.aws.route53:
+        state: present
+        zone: "{{ domain_name }}"
+        record: "{{ item }}.{{ domain_name }}"
+        type: A
+        ttl: 1
+        value: "{{ ec2c_output.results[ansible_loop.index0].instances[0].private_ip_address }}"
+        overwrite: true
+      loop: "{{ instances }}"
+      when: action == "create" 
+
+    - name: Creating R53 Records for front_end
+      amazon.aws.route53:
+        state: present
+        zone: "{{ domain_name }}"
+        record: "{{ domain_name }}"
+        type: A
+        ttl: 1
+        value: "{{ ec2c_output.results[ansible_loop.index0].instances[0].public_ip_address }}"
+        overwrite: true
+      loop: "{{ instances }}"
+      when:
+      - action == "create"
+      - ec2c_output.item == "frontend"
+
+    - name: Deleting R53 Records
+      amazon.aws.route53:
+        state: absent
+        zone: "{{ domain_name }}"
+        record: "{{ item }}.{{ domain_name }}"
+        type: A
+        value: "{{ ec2c_output.results[ansible_loop.index0].instances[0].private_ip_address }}"
+        ttl: 1
+      loop: "{{ instances }}"
+      when: action == "delete" 
+
+    - name: Deleting R53 Records
+      amazon.aws.route53:
+        state: absent
+        zone: "{{ domain_name }}"
+        record: "{{ domain_name }}"
+        type: A
+        value: "{{ ec2c_output.results[ansible_loop.index0].instances[0].public_ip_address }}"
+        ttl: 1
+      loop: "{{ instances }}"
+      when:
+      - action == "delete"
+      - ec2c_output.item == "frontend"
