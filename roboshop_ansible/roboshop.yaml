@@ -1,5 +1,5 @@
 - name: Instances management
-  hosts: local
+  hosts: local.1
   connection: local
   vars:
     Instances: ["mongoDB","redis","mysql","rabbitMQ"]
@@ -15,7 +15,7 @@
       - roboshop-common
     loop: "{{Instances}}" 
     register: ec2-user_output  
-     
+
   - name: printing ec2-user_output  
     debug:
      msg: "{{ec2-user_output}}"
