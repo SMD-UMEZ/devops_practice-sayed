@@ -12,7 +12,7 @@
       image_id: "{{image_id}}"
       security_groups:
       - "roboshop-{{item}}"
-      - roboshop-common
+      - common
     loop: "{{Instances}}" 
     register: "ec2_output"  
 
