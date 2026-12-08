@@ -59,8 +59,6 @@
         zone: "{{ domain_name }}"
         record: "{{ item.item }}.{{ domain_name }}"
         type: A
-        value: "{{ item.instances[0].private_ip_address }}"
-        ttl: 1
       loop: "{{ ec2d_output.results }}"
       when: action == "delete" 
 
@@ -70,8 +68,6 @@
         zone: "{{ domain_name }}"
         record: "{{ domain_name }}"
         type: A
-        value: "{{ item.instances[0].public_ip_address }}"
-        ttl: 1
       loop: "{{ ec2d_output.results }}"
       when:
       - action == "delete"
