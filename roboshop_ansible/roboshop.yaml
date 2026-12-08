@@ -1,5 +1,5 @@
 - name: Instances management
-  hosts: local.1
+  hosts: local
   connection: local
   vars:
     Instances: [ "mongoDB","redis","mysql","rabbitMQ" ]
