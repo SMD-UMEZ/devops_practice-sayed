@@ -62,6 +62,8 @@
   - name: printing catalogue ouput 
     debug:
       msg: "{{ catalogue_output }}" 
+    tags:
+    - mongodb  
   - name: load catalogue_schema
     shell: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
     when: catalogue_output.stdout | int < 0
