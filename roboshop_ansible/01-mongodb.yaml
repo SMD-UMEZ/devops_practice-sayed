@@ -10,4 +10,16 @@
   - name: Installing_mongodb
     package:
       name: mongodb-org
-      state: present    
+      state: present 
+
+  - name: Allowing remote connections
+    replace:
+      path: /etc/mongod.conf
+      regexp: '127.0.0.1'
+      replace: '0.0.0.0'
+
+  - name: staring and enabling the services
+    service:
+      name: mongod
+      state: started
+      enabled: true          
