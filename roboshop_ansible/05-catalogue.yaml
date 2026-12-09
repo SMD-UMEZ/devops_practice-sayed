@@ -30,8 +30,8 @@
       path: /app
       state: directory
   - name: Clone application repository
-    ansible.builtin.git:
-      repo: https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip
+    get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip
       dest: /tmp/catalogue.zip
   - name: Unzip catalogue application
     ansible.builtin.unarchive:
