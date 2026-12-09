@@ -1,0 +1,8 @@
+- name: Configuring mongoDB server
+  hosts: mongoDB
+  become: true
+  tasks:
+  - name: copying mongodb repo
+    copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
