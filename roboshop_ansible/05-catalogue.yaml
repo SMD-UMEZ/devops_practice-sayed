@@ -41,7 +41,6 @@
   - name: Install project dependencies
     community.general.npm:
       path: /app
-      state: present
   - name: copying service file
     templete:
       src: catalogue.service.j2
