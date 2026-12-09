@@ -1,0 +1,25 @@
+- name: Configuring redis
+  hosts: redis
+  become: true
+  tasks:
+  - name: enabling redis 7
+    command: dnf module enable redis:7 -y
+  - name: Installing redis
+    package:
+      name: redis
+      state: present
+  - name: Allowing remote connections
+    replace:
+      path: /etc/redis/redis.conf
+      regexp: '127.0.0.1'
+      replace: '0.0.0.0'
+  - name: Allowing remote connections
+    replace:
+      path: /etc/redis/redis.conf
+      regexp: 'protected-mode yes'
+      replace: 'protected-mode no'      
+  - name: enabling services of redis
+    service:
+      name: redis
+      state: started 
+      enabled: true 
