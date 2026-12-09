@@ -59,6 +59,22 @@
   - name: Check catalogue schema exist or not
     shell: mongosh --host {{ MONGODB_HOST }} --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
     register: catalogue_output
-  - name: printing catalogue ouput 
-    debug:
-      msg: "{{ catalogue_output }}"        
+  # - name: printing catalogue ouput 
+  #   debug:
+  #     msg: "{{ catalogue_output }}" 
+  - name: load catalogue schema
+    shell: mongosh --host {{ MONGODB_HOST }} </app/db/master-data.js
+    when: catalogue_output.stdout < 0
+    tag:
+    - mongodb
+  - name: Reload systemd daemon to pick up new or changed unit files
+    ansible.builtin.systemd_service:
+      daemon_reload: true
+    tag:
+    - mongodb  
+  - name: staring and enabling services
+    service:
+      name: catalogue
+      state: started 
+    tag:
+    - mongodb         
