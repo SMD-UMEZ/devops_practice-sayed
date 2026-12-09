@@ -39,8 +39,9 @@
       dest: /app
       remote_src: yes
   - name: Install project dependencies
-    community.general.npm:
-      path: /app
+    ansible.builtin.command: npm install
+    args:
+      chdir: /app
   - name: copying service file
     templete:
       src: catalogue.service.j2
