@@ -17,8 +17,29 @@
       comment: "roboshop system user"
       create_home: no
       state: present
+  - name: removing app directory
+    file:
+      path: /app
+      state: absent
+  - name: removing zip file
+    file:
+      path: /tmp/catalogue.zip
+      state: absent        
   - name: creating app directory
     file:
       path: /app
       state: directory
+  - name: Clone application repository
+    ansible.builtin.git:
+      repo: 'https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip'
+      dest: /tmp/catalogue.zip
+  - name: Unzip catalogue application
+    ansible.builtin.unarchive:
+      src: /tmp/catalogue.zip
+      dest: /app
+      remote_src: yes
+  - name: Install NodeJS dependencies
+    ansible.builtin.command: npm install
+    args:
+      chdir: /app     
       
