@@ -61,7 +61,7 @@
     register: catalogue_output
   - name: printing catalogue ouput 
     debug:
-      msg: "{{ catalogue_output }}" 
+      msg: "{{catalogue_output}} " 
     tags:
     - mongodb  
   - name: load catalogue_schema
