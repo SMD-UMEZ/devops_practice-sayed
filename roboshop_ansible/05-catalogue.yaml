@@ -31,15 +31,15 @@
       state: directory
   - name: Clone application repository
     ansible.builtin.git:
-      repo: 'https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip'
+      repo: https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip
       dest: /tmp/catalogue.zip
   - name: Unzip catalogue application
     ansible.builtin.unarchive:
       src: /tmp/catalogue.zip
       dest: /app
       remote_src: yes
-  - name: Install NodeJS dependencies
-    ansible.builtin.command: npm install
-    args:
-      chdir: /app     
-      
+  - name: Install project dependencies
+    community.general.npm:
+      path: /app
+      state: present   
+        
