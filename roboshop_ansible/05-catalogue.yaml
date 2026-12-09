@@ -1,0 +1,24 @@
+- name: Configuring the sql server
+  hosts: catalogue
+  become: yes
+  tasks:
+  - name: enabling NodeJS
+    command: dnf module enable nodejs:20 -y
+  - name: Installing NodeJS
+    package:
+      name: nodejs
+      state: present
+  - name: Create roboshop system user
+    ansible.builtin.user:
+      name: roboshop
+      system: yes
+      home: /app
+      shell: /sbin/nologin
+      comment: "roboshop system user"
+      create_home: no
+      state: present
+  - name: creating app directory
+    file:
+      path: /app
+      state: directory
+      
