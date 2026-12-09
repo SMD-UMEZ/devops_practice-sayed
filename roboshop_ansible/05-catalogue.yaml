@@ -58,13 +58,13 @@
       state: present
   - name: Check catalogue schema exist or not
     shell: mongosh --host "{{ MONGODB_HOST }}" --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
-    register: catalogue_output.stdout
+    register: catalogue_output
   # - name: printing catalogue ouput 
   #   debug:
   #     msg: "{{ catalogue_output }}" 
   - name: load catalogue_schema
     shell: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
-    when: catalogue_output.stdout < 0
+    when: catalogue_output.stdout | int < 0
     tags:
     - mongodb
   - name: Reload systemd daemon to pick up new or changed unit files
