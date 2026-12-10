@@ -1,6 +1,8 @@
 - name: Configuring shipping server
   hosts: shipping
   become: true
+  vars:
+      ansible_python_interpreter: /usr/bin/python3
   tasks:
   - name: Installing maven
     package:
