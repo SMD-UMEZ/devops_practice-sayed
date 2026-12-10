@@ -59,7 +59,7 @@
         state: absent
         login_host: "{{ MYSQL_HOST }}"
         login_user: root
-        login_password: "{{RoboShop@1}}"
+        login_password: "RoboShop@1"
 
   - name: Create database
     ansible.mysql.mysql_db:
@@ -67,7 +67,7 @@
         state: present
         login_host: "{{ MYSQL_HOST }}"
         login_user: root
-        login_password: "{{ RoboShop@1 }}"
+        login_password: "RoboShop@1"
 
   - name: Load schema
     ansible.mysql.mysql_db:
@@ -76,7 +76,7 @@
         target: /app/db/schema.sql
         login_host: "{{ MYSQL_HOST }}"
         login_user: root
-        login_password: "{{ RoboShop@1 }}"
+        login_password: "RoboShop@1"
 
   - name: Load app user
     ansible.mysql.mysql_db:
@@ -85,7 +85,7 @@
         target: /app/db/app-user.sql
         login_host: "{{ MYSQL_HOST }}"
         login_user: root
-        login_password: "{{ RoboShop@1 }}"
+        login_password: "RoboShop@1"
 
   - name: Load master data
     ansible.mysql.mysql_db:
@@ -94,7 +94,7 @@
         target: /app/db/master-data.sql
         login_host: "{{ MYSQL_HOST }}"
         login_user: root
-        login_password: "{{ RoboShop@1 }}"                
+        login_password: "RoboShop@1"                
   - name: Reload systemd daemon to pick up new or changed unit files
     ansible.builtin.systemd_service:
       daemon_reload: true  
