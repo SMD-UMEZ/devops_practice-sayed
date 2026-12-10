@@ -74,8 +74,7 @@
   - name: Reload systemd daemon to pick up new or changed unit files
     ansible.builtin.systemd_service:
       name: catalogue
-      daemon_reload: true
-    when: unit_file.change  
+      daemon_reload: true  
     tags:
     - mongodb  
   - name: staring and enabling services

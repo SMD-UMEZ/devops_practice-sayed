@@ -3,3 +3,5 @@ ansible_password: DevOps321
 MONGODB_HOST: mongodb.mylab.sbs
 REDIS_HOST: redis.mylab.sbs
 CATALOGUE_HOST: catalogue.mylab.sbs
+CART: cart.mylab.sbs
+MYSQL: mysql.mylab.sbs

@@ -1,0 +1,106 @@
+- name: Configuring shipping server
+  hosts: shipping
+  become: true
+  tasks:
+  - name: Installing maven
+    package:
+      name: maven
+      state: present
+  - name: Create roboshop system user
+    ansible.builtin.user:
+      name: roboshop
+      system: yes
+      home: /app
+      shell: /sbin/nologin
+      comment: "roboshop system user"
+      create_home: no
+      state: present
+  - name: removing app directory
+    file:
+      path: /app
+      state: absent
+  - name: removing zip file
+    file:
+      path: /tmp/shipping.zip
+      state: absent        
+  - name: creating app directory
+    file:
+      path: /app
+      state: directory
+  - name: Clone application repository
+    get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
+      dest: /tmp/shipping.zip
+  - name: Unzip shipping application
+    ansible.builtin.unarchive:
+      src: /tmp/shipping.zip
+      dest: /app
+      remote_src: yes
+  - name: Build shipping application
+    ansible.builtin.command: mvn clean package
+    args:
+      chdir: /app
+
+  - name: Rename shipping jar file
+    ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar
+    args:
+      chdir: /app
+  - name: creating shipping_services
+    ansible.builtin.template:
+        src: shipping.service.yaml.j2
+        dest: /etc/systemd/system/shipping.service
+  - name: Installing mysql
+    package:
+      name: mysql
+      state: present
+  - name: Remove existing database
+    ansible.mysql.mysql_db:
+        name: cities
+        state: absent
+        login_host: "{{ MYSQL_HOST }}"
+        login_user: root
+        login_password: "{{ RoboShop@1 }}"
+
+  - name: Create database
+    ansible.mysql.mysql_db:
+        name: cities
+        state: present
+        login_host: "{{ MYSQL_HOST }}"
+        login_user: root
+        login_password: "{{ RoboShop@1 }}"
+
+  - name: Load schema
+    ansible.mysql.mysql_db:
+        name: cities
+        state: import
+        target: /app/db/schema.sql
+        login_host: "{{ MYSQL_HOST }}"
+        login_user: root
+        login_password: "{{ RoboShop@1 }}"
+
+  - name: Load app user
+    ansible.mysql.mysql_db:
+        name: cities
+        state: import
+        target: /app/db/app-user.sql
+        login_host: "{{ MYSQL_HOST }}"
+        login_user: root
+        login_password: "{{ RoboShop@1 }}"
+
+  - name: Load master data
+    ansible.mysql.mysql_db:
+        name: cities
+        state: import
+        target: /app/db/master-data.sql
+        login_host: "{{ MYSQL_HOST }}"
+        login_user: root
+        login_password: "{{ RoboShop@1 }}"                
+  - name: Reload systemd daemon to pick up new or changed unit files
+    ansible.builtin.systemd_service:
+      daemon_reload: true  
+  - name: staring and enabling services
+    service:
+      name: shipping
+      state: restarted
+      enabled: yes       
+      
