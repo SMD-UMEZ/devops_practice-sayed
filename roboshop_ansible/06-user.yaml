@@ -46,13 +46,19 @@
     ansible.builtin.template:
         src: user.service.yaml.j2
         dest: /etc/systemd/system/user.service
+    tags:
+    - user    
   - name: Reload systemd daemon to pick up new or changed unit files
     ansible.builtin.systemd_service:
       daemon_reload: true  
+    tags:
+    - user  
   - name: staring and enabling services
     service:
       name: user
       state: restarted
-      enabled: yes       
+      enabled: yes 
+    tags:
+    - user        
 
              
