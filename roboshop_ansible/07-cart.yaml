@@ -1,0 +1,58 @@
+- name: Configuring cart server
+  hosts: cart
+  become: yes
+  tasks:
+  - name: enabling nodejs 
+    command: dnf module enable nodejs:20 -y
+  - name: installing nodejs
+    package:
+      name: nodejs
+      state: present
+  - name: Create roboshop system user
+    ansible.builtin.user:
+      name: roboshop
+      system: yes
+      home: /app
+      shell: /sbin/nologin
+      comment: "roboshop system user"
+      create_home: no
+      state: present
+  - name: removing app directory
+    file:
+      path: /app
+      state: absent
+  - name: removing zip file
+    file:
+      path: /tmp/cart.zip
+      state: absent        
+  - name: creating app directory
+    file:
+      path: /app
+      state: directory
+  - name: Clone application repository
+    get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/cart-v3.zip
+      dest: /tmp/cart.zip
+  - name: Unzip cart application
+    ansible.builtin.unarchive:
+      src: /tmp/cart.zip
+      dest: /app
+      remote_src: yes
+  - name: Install project dependencies
+    ansible.builtin.command: npm install
+    args:
+      chdir: /app
+  - name: creating cart_services
+    ansible.builtin.template:
+        src: cart.service.yaml.j2
+        dest: /etc/systemd/system/cart.service
+  - name: Reload systemd daemon to pick up new or changed unit files
+    ansible.builtin.systemd_service:
+      daemon_reload: true  
+  - name: staring and enabling services
+    service:
+      name: cart
+      state: restarted
+      enabled: yes       
+
+             
