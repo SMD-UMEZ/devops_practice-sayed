@@ -59,7 +59,7 @@
         state: absent
         login_host: "{{ MYSQL_HOST }}"
         login_user: root
-        login_password: "{{ RoboShop@1 }}"
+        login_password: "{{RoboShop@1}}"
 
   - name: Create database
     ansible.mysql.mysql_db:
