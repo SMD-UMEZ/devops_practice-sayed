@@ -53,7 +53,7 @@
     package:
       name: mysql
       state: present
-  - name: Remove existing database
+  - name: Remove_existing_database
     ansible.mysql.mysql_db:
         name: cities
         state: absent
