@@ -79,6 +79,7 @@
   - name: staring and enabling services
     service:
       name: catalogue
-      state: started 
+      state: restarted
+      enabled: yes 
     tags:
     - mongodb         
