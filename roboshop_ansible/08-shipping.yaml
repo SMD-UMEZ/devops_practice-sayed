@@ -64,7 +64,8 @@
   - name: Install PyMySQL
     ansible.builtin.pip:
           name: PyMySQL
-          executable: pip3   
+          executable: pip3
+             
   - name: Remove_existing_database
     ansible.mysql.mysql_db:
           name: cities
