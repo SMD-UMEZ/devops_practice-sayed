@@ -44,7 +44,7 @@
       chdir: /app
   - name: creating user_services
     ansible.builtin.template:
-        src: user.service.yaml.j2
+        src: user.service.j2
         dest: /etc/systemd/system/user.service
     tags:
     - user    

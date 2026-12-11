@@ -5,3 +5,5 @@ REDIS_HOST: redis.mylab.sbs
 CATALOGUE_HOST: catalogue.mylab.sbs
 CART_HOST: cart.mylab.sbs
 MYSQL_HOST: mysql.mylab.sbs
+USER_HOST: user.mylab.sbs
+RABBITMQ_HOST: rabbitmq.mylab.sbs
