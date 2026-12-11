@@ -59,15 +59,15 @@
     ansible.builtin.package:
       name: python3-pip
       state: present
-    become: yes
+    become: yes  
 
   - name: Install PyMySQL
     ansible.builtin.pip:
           name: PyMySQL
           executable: pip3
-             
+
   - name: Remove_existing_database
-    ansible.mysql.mysql_db:
+    community.mysql.mysql_db:
           name: cities
           state: absent
           login_host: "{{ MYSQL_HOST }}"
