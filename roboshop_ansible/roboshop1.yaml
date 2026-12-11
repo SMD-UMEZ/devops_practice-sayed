@@ -6,7 +6,7 @@
     image_id: ami-0055977a6e828a4f4
     domain_name: mylab.sbs
   vars_prompt:
-    - name: action
+    - name: action1
       prompt: "Enter create or delete to proceed on instances_actions"
       private: false
 
@@ -23,7 +23,7 @@
         wait: false 
       loop: "{{instance}}"  
       register: ec2c_output
-      when: action == "create" 
+      when: action1 == "create" 
 
     - name: Deleting EC2 Instances
       amazon.aws.ec2_instance:
@@ -32,7 +32,7 @@
         wait: false
       loop: "{{ instance }}"
       register: ec2d_output
-      when: action == "delete"
+      when: action1 == "delete"
 
     - name: Creating R53_Records
       amazon.aws.route53:
@@ -45,7 +45,7 @@
         overwrite: true
         wait: false
       loop: "{{ ec2c_output.results }}"
-      when: action == "create" 
+      when: action1 == "create" 
 
     - name: "Creating R53_Records for front_end"
       amazon.aws.route53:
@@ -59,7 +59,7 @@
         wait: false
       loop: "{{ ec2c_output.results }}"
       when:
-      - action == "create"
+      - action1 == "create"
       - item.item == "frontend"
 
     - name: Deleting R53 Records
@@ -70,7 +70,7 @@
         type: A
         wait: false
       loop: "{{ ec2d_output.results }}"
-      when: action == "delete" 
+      when: action1 == "delete" 
 
     - name: Deleting R53 Records for front_end
       amazon.aws.route53:
@@ -80,5 +80,5 @@
         type: A
         wait: false
       when:
-      - action == "delete"
+      - action1 == "delete"
       - item.item == "frontend"
