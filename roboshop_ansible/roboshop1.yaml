@@ -41,10 +41,10 @@
         record: "{{ item.item }}.{{ domain_name }}"
         type: A
         ttl: 1
-        value: "{{ item.results.instances[0].private_ip_address }}"
+        value: "{{ item.instances[0].private_ip_address }}"
         overwrite: true
         wait: false
-      loop: "{{ ec2c_output }}"
+      loop: "{{ ec2c_output.results }}"
       when: action == "create" 
 
     - name: "Creating R53_Records for front_end"
@@ -54,10 +54,10 @@
         record: "{{ domain_name }}"
         type: A
         ttl: 1
-        value: "{{ item.results.instances[0].public_ip_address }}"
+        value: "{{ item.instances[0].public_ip_address }}"
         overwrite: true
         wait: false
-      loop: "{{ ec2c_output }}"
+      loop: "{{ ec2c_output.results }}"
       when:
       - action == "create"
       - item.item == "frontend"
@@ -66,10 +66,10 @@
       amazon.aws.route53:
         state: absent
         zone: "{{ domain_name }}"
-        record: "{{ item.results.item }}.{{ domain_name }}"
+        record: "{{ item.item }}.{{ domain_name }}"
         type: A
         wait: false
-      loop: "{{ ec2d_output }}"
+      loop: "{{ ec2d_output.results }}"
       when: action == "delete" 
 
     - name: Deleting R53 Records for front_end
