@@ -20,7 +20,6 @@
         - common
         - roboshop-{{item}}
         state: present 
-        wait: false 
       loop: "{{instance}}"  
       register: ec2c_output
       when: action1 == "create" 
