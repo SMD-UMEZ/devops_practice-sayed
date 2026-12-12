@@ -77,8 +77,9 @@
         zone: "{{ domain_name }}"
         record: "{{ domain_name }}"
         type: A
+        value: "{{ item.instances[0].public_ip_address }}"
         wait: false
-        loop: "{{ ec2d_output.results }}"
+      loop: "{{ ec2d_output.results }}"
       when:
-      - action1 == "delete"
-      - item.item == "frontend"
+        - action1 == "delete"
+        - item.item == "frontend"
