@@ -74,7 +74,7 @@
           login_user: root
           login_password: "RoboShop@1"
 
-  - name: Create database
+  - name: Create data_base
     ansible.mysql.mysql_db:
         name: cities
         state: present
