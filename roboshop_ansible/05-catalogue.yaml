@@ -1,4 +1,4 @@
-- name: Configuring the sql server
+- name: Configuring the catalogue server
   hosts: catalogue
   become: yes
   tasks:
