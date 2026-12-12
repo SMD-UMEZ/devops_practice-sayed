@@ -71,7 +71,7 @@
       loop: "{{ ec2d_output.results }}"
       when: action1 == "delete" 
 
-    - name: Deleting R53 Records for front_end
+    - name: Deleting R53_Records for front_end
       amazon.aws.route53:
         state: absent
         zone: "{{ domain_name }}"
