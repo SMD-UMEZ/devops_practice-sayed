@@ -78,6 +78,7 @@
         record: "{{ domain_name }}"
         type: A
         wait: false
+        loop: "{{ ec2d_output.results }}"
       when:
       - action1 == "delete"
       - item.item == "frontend"
