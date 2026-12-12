@@ -3,7 +3,7 @@
   become: true
   tasks:
   - name: enabling nginx 24
-    command: dnf module enable nginx:1.24
+    command: dnf module enable nginx:1.24 -y
   - name: Installing nginx
     package: 
       name: nginx
