@@ -8,3 +8,4 @@ MYSQL_HOST: mysql.mylab.sbs
 USER_HOST: user.mylab.sbs
 RABBITMQ_HOST: rabbitmq.mylab.sbs
 PAYMENT_HOST: payment.mylab.sbs
+SHIPPING_HOST: shipping.mylab.sbs
